@@ -124,3 +124,12 @@ main.wrapper{padding-block:65px 90px}
 main.wrapper{padding-block:45px 65px}.two-columns,.skills-grid,.projects-grid{grid-template-columns:1fr}.two-columns{gap:28px}.card{padding:25px}.contact-card{align-items:flex-start;flex-direction:column}.footer-inner{flex-wrap:wrap}.footer-inner>p{order:3;width:100%}.cv-container{margin:25px auto;padding:25px 20px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Composants éditoriaux des pages intérieures */
+.page-intro{padding:35px 0 22px}.page-intro .section-title{font-size:clamp(2.8rem,6.4vw,5.2rem);margin:18px 0 20px}.page-intro .section-title span{color:var(--accent)}.page-intro .section-intro{max-width:720px;margin-bottom:12px}
+.project-art{height:170px;border-radius:9px;margin-bottom:23px;display:grid;place-items:center;overflow:hidden;position:relative}
+.project-art-lmhi{background:linear-gradient(130deg,#233947,#0c151e)}.project-art-lmhi>span{font:800 3.5rem var(--display);letter-spacing:-.1em;color:#f2f4ee}.project-art-lmhi>span span{color:var(--accent)}
+.project-art-photo{background:linear-gradient(135deg,#263d44,#10171d)}.project-art-photo>span{font:800 2.1rem/.95 var(--display);letter-spacing:-.08em;color:#f4f1e9}
+.project-art-store{background:radial-gradient(circle at 50% 40%,#7160aa,#25213e 48%,#111321)}.project-art-store>span{font:800 3.4rem var(--display);letter-spacing:-.1em;color:#fff}.project-art-store>span span{color:#d8c1ff}
+.project-art-wordpress{background:linear-gradient(135deg,#263c52,#101b2b)}.project-art-wordpress>span{font:800 2rem var(--display);letter-spacing:.05em;color:#d7e8f4}
+@media(max-width:700px){.page-intro{padding-top:15px}.page-intro .section-title{font-size:clamp(2.6rem,12vw,4rem)}.project-art{height:145px}}
