@@ -133,3 +133,59 @@ main.wrapper{padding-block:45px 65px}.two-columns,.skills-grid,.projects-grid{gr
 .project-art-store{background:radial-gradient(circle at 50% 40%,#7160aa,#25213e 48%,#111321)}.project-art-store>span{font:800 3.4rem var(--display);letter-spacing:-.1em;color:#fff}.project-art-store>span span{color:#d8c1ff}
 .project-art-wordpress{background:linear-gradient(135deg,#263c52,#101b2b)}.project-art-wordpress>span{font:800 2rem var(--display);letter-spacing:.05em;color:#d7e8f4}
 @media(max-width:700px){.page-intro{padding-top:15px}.page-intro .section-title{font-size:clamp(2.6rem,12vw,4rem)}.project-art{height:145px}}
+
+/* =========================================================
+   ART DIRECTION 2026 — NOIR / IVOIRE / VIOLET ÉLECTRIQUE
+   ========================================================= */
+:root{
+ --bg:#08070d;--bg-soft:#100e18;--panel:#171321;
+ --text:#f4f0e8;--muted:#aaa4b6;--line:rgba(244,240,232,.12);
+ --accent:#a879ff;--accent-dark:#8754ed;
+ --font:'DM Sans',sans-serif;--display:'Manrope',sans-serif;
+}
+body{background:#08070d;color:#f4f0e8}
+body::before{
+ background:
+ radial-gradient(ellipse at 82% 12%,rgba(145,83,255,.20),transparent 34%),
+ radial-gradient(ellipse at 5% 55%,rgba(145,83,255,.10),transparent 32%),
+ radial-gradient(ellipse at 50% 100%,rgba(91,51,153,.10),transparent 38%);
+}
+::selection{background:#a879ff;color:#10091b}
+.nav-link:hover,.nav-link--active{color:#c5a6ff}
+.nav-cta{border-color:rgba(168,121,255,.55);color:#c5a6ff}
+.hero-kicker,.section-label{color:#bd9bff}
+.status-dot{background:#b58cff;box-shadow:0 0 16px #a879ff}
+.hero-title span,.section-heading h2 span,.about-band h2 span,.contact-cta h2 span{color:#b58cff}
+.btn{background:#a879ff;color:#10091b;border-color:#a879ff;box-shadow:0 8px 32px rgba(168,121,255,.14)}
+.btn:hover{background:#c1a0ff;border-color:#c1a0ff;box-shadow:0 14px 38px rgba(168,121,255,.25)}
+.btn.ghost:hover{border-color:#a879ff;color:#c5a6ff}
+.meta-icon,.visual-index span,.text-link,.project-links a,.featured-info>a{color:#bd9bff}
+.scroll-line{background:#a879ff}
+.intro-strip i{color:#b58cff}
+.visual-glow{background:radial-gradient(circle,rgba(168,121,255,.27),rgba(112,72,171,.13) 40%,transparent 72%)}
+.visual-orbit{border-color:rgba(168,121,255,.25)}
+.floating-icon,.code-mark{background:rgba(168,121,255,.15);color:#c5a6ff}
+.art-lines{background:repeating-linear-gradient(135deg,transparent 0 35px,rgba(168,121,255,.14) 36px,transparent 37px 70px)}
+.art-photo{background:linear-gradient(140deg,#3a2d50,#15111d)}
+.photo-frame-shape{border-color:rgba(186,150,255,.58)}
+.art-store{background:linear-gradient(135deg,#30234a,#12101c 70%)}
+.store-orb{background:radial-gradient(circle at 30% 25%,#f2e6ff,#b58cff 30%,#6945a8 65%,#211633);box-shadow:0 0 75px rgba(168,121,255,.32)}
+.store-title span{color:#d5baff}
+.featured-card:hover,.project-card:hover{border-color:rgba(168,121,255,.55)}
+.featured-info>a:hover{background:#a879ff;color:#10091b}
+.about-band{background:linear-gradient(110deg,#171221,#0d0b13)}
+.about-stat strong{color:#bd9bff}
+.text-link{border-color:rgba(168,121,255,.42)}
+.project-tag{color:#bd9bff}
+.project-art-lmhi{background:linear-gradient(130deg,#34234c,#110e1b)}
+.project-art-lmhi>span span{color:#bd9bff}
+.project-art-photo{background:linear-gradient(135deg,#352744,#100d17)}
+.project-art-store{background:radial-gradient(circle at 50% 40%,#8d60d6,#302044 48%,#100d17)}
+.project-art-store>span span{color:#d5baff}
+.project-art-wordpress{background:linear-gradient(135deg,#35254b,#130f1b)}
+@media(prefers-reduced-motion:no-preference){
+ .hero-copy{animation:rise-in .8s both}
+ .hero-visual{animation:rise-in 1s .12s both}
+ .featured-card{animation:rise-in .7s both}
+}
+@keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
