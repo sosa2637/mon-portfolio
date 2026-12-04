@@ -198,3 +198,38 @@ body::before{
 .art-lmhi::after,.art-photo::after,.project-art-lmhi::after,.project-art-photo::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(9,7,15,.58),rgba(9,7,15,.08) 75%)}
 .art-wordmark,.art-caption,.art-lines,.photo-frame-label,.photo-frame-sub,.photo-frame-shape,.project-art-lmhi>span,.project-art-photo>span{z-index:1;position:relative}
 .project-art-lmhi>span,.project-art-photo>span{position:relative}
+
+
+/* Portrait hero — cadrage naturel et net */
+.hero-visual{
+  min-height:500px;
+  overflow:visible;
+}
+.visual-glow,.visual-orbit,.floating-card,.visual-index{display:none!important}
+.portrait-shell{
+  width:min(88%,410px);
+  aspect-ratio:1/1;
+  border:1px solid rgba(244,240,232,.16);
+  border-radius:22px;
+  padding:0;
+  background:#14111b;
+  box-shadow:0 28px 85px rgba(0,0,0,.42),0 0 0 1px rgba(168,121,255,.12);
+  transform:none;
+  overflow:hidden;
+}
+.portrait-shell img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 24%;
+  border-radius:0;
+  filter:none;
+}
+@media(max-width:900px){
+  .hero-visual{min-height:420px}
+  .portrait-shell{width:min(78%,360px)}
+}
+@media(max-width:700px){
+  .hero-visual{min-height:280px}
+  .portrait-shell{width:min(72vw,280px);border-radius:18px}
+}
