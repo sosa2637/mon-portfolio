@@ -1,133 +1,45 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV – Leslie Essong Ewane</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="cv.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b12" />
+  <title>CV — Leslie Essong Ewane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="cv.css" />
 </head>
-
 <body>
-
 <header class="site-header">
   <div class="header-inner wrapper">
-    <a href="index.html" class="logo">
-      <span class="logo-mark">LEE</span>
-      <span class="logo-text">Développeur web</span>
-    </a>
-
-    <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="nav" id="nav" aria-label="Navigation principale">
-      <a href="index.html" class="nav-link">Accueil</a>
-      <a href="about.html" class="nav-link">À propos</a>
-      <a href="projects.html" class="nav-link">Projets</a>
-      <a href="cv.html" class="nav-link nav-link--active">CV</a>
-      <a href="contact.html" class="nav-link">Contact</a>
+    <a href="index.html" class="logo"><span class="logo-mark">LE<span>.</span></span><span class="logo-text">Portfolio <small>Développement & design</small></span></a>
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html" class="nav-link">Accueil</a><a href="about.html" class="nav-link">À propos</a><a href="projects.html" class="nav-link">Projets</a><a href="cv.html" class="nav-link nav-link--active">CV</a><a href="contact.html" class="nav-link nav-cta">Me contacter ↗</a>
     </nav>
   </div>
 </header>
-
+<div class="nav-overlay"></div>
 <main class="cv-container" role="main">
-    <header>
-        <h1>Leslie Essong Ewane</h1>
-        <p class="info">
-            70 rue d’Artois, Québec, QC G1C 3C7 <br>
-            418-572-0184 • <a href="mailto:essongewane@gmail.com">contact@leslieewane.ca</a><br>
-            Portfolio : <a href="https://portfolio.leslieewane.ca" target="_blank">Mon portfolio</a><br>
-            LinkedIn : <a href="www.linkedin.com/in/leslie26" target="_blank">linkedin de leslieewane</a>
-        </p>
-    </header>
-
-    <section>
-        <h2>Profil</h2>
-        <p>Développeur web junior orienté front-end, passionné par la conception d’interfaces modernes et fonctionnelles. Je suis motivé, curieux et impliqué, cherchant à contribuer à des projets web de qualité.</p>
-    </section>
-
-    <section>
-        <h2>Compétences techniques</h2>
-        <ul class="list">
-            <li><strong>Front-end :</strong> HTML5, CSS, JavaScript, ReactJS</li>
-            <li><strong>Back-end :</strong> PHP, MySQL, API REST</li>
-            <li><strong>Outils :</strong> Git, VS Code, WordPress</li>
-            <li><strong>Design :</strong> Adobe XD, Photoshop, Illustrator, Figma</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>Projets académiques</h2>
-        <ul class="list">
-            <li>Conception d’un site e-commerce avec MySQL</li>
-            <li>Blog dynamique en PHP & API REST</li>
-            <li>Page web en Bootstrap + Design sur Figma</li>
-            <li>Projet final ReactJS : affichage, tri, filtrage et panier</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>Formation</h2>
-        <ul class="list">
-            <li>AEC en Développement Web — Collège O’Sullivan (2025)</li>
-            <li>Licence 2 en Droit Fondamental — Université de Yaoundé II (2022)</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>Expériences</h2>
-        <h3>Monteur de chapiteau — Centre Vidéotron (TalentWorld), Québec — 2025</h3>
-        <ul class="list">
-            <li>Installation et démontage de structures événementielles</li>
-            <li>Travail d’équipe et respect des règles de sécurité</li>
-        </ul>
-
-        <h3>Préparateur de commandes — OK Foods, Douala — mars à juin 2023</h3>
-        <ul class="list">
-            <li>Préparation et expédition des commandes</li>
-            <li>Utilisation de scanners et tri logistique</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>Certifications</h2>
-        <ul class="list">
-            <li>PDSB — Principes de déplacement sécuritaire des bénéficiaires</li>
-            <li>RCR — Réanimation cardiorespiratoire</li>
-            <li>BSP — Certificat d’agent de sécurité</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>Qualités personnelles</h2>
-        <ul class="list">
-            <li>Apprentissage rapide, rigueur et organisation</li>
-            <li>Bon esprit d’équipe et adaptabilité</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>Loisirs</h2>
-        <ul class="list">
-            <li>Voyage</li>
-            <li>Lecture</li>
-            <li>Sport</li>
-        </ul>
-    </section>
+  <header>
+    <h1>Leslie Essong Ewane</h1>
+    <p class="info">
+      Québec, Canada<br />
+      <a href="tel:+14185720184">418 572-0184</a> · <a href="mailto:contact@leslieewane.ca">contact@leslieewane.ca</a><br />
+      Portfolio : <a href="https://portfolio.leslieewane.ca" target="_blank" rel="noopener noreferrer">portfolio.leslieewane.ca</a><br />
+      LinkedIn : <a href="https://www.linkedin.com/in/leslie26" target="_blank" rel="noopener noreferrer">linkedin.com/in/leslie26</a>
+    </p>
+  </header>
+  <section><h2>Profil</h2><p>Développeur web orienté front-end, intéressé par la conception d’interfaces modernes, accessibles et fonctionnelles. J’aime transformer des besoins concrets en expériences web claires, en associant sens du design, intégration et développement.</p></section>
+  <section><h2>Compétences techniques</h2><ul class="list"><li><strong>Front-end :</strong> HTML5, CSS3, JavaScript, ReactJS, Next.js, TypeScript</li><li><strong>Back-end :</strong> PHP, Node.js, MySQL, API REST</li><li><strong>Outils :</strong> Git, GitHub, VS Code, WordPress, Vercel</li><li><strong>Design :</strong> Figma, Adobe XD, Photoshop, Illustrator</li></ul></section>
+  <section><h2>Projets</h2><ul class="list"><li>Développement d’interfaces web et de sites vitrines responsives</li><li>Réalisation d’une boutique en ligne avec React, navigation, filtres et panier</li><li>Conception et intégration de projets web avec WordPress / Divi et ACF</li></ul></section>
+  <section><h2>Formation</h2><ul class="list"><li>AEC en Développement Web — Collège O’Sullivan, Québec</li><li>Études en droit — Université de Yaoundé II</li></ul></section>
+  <section><h2>Expériences</h2><h3>Monteur de chapiteau — TalentWorld, Québec</h3><ul class="list"><li>Installation et démontage de structures événementielles</li><li>Travail d’équipe et respect des règles de sécurité</li><li>Mandats occasionnels selon les événements</li></ul><h3>Préparateur de commandes — OK Foods, Douala</h3><ul class="list"><li>Préparation et expédition des commandes</li><li>Tri et organisation des marchandises</li></ul></section>
+  <section><h2>Qualités</h2><ul class="list"><li>Apprentissage rapide, rigueur et organisation</li><li>Bon esprit d’équipe et adaptabilité</li></ul></section>
 </main>
-
-<footer class="site-footer">
-  <div class="wrapper footer-inner">
-    <p>© <span id="year"></span> Leslie Essong Ewane. Tous droits réservés.</p>
-    <p>Envie d’échanger ? <a href="contact.html" style="color:#dfeeff;">Contactez-moi</a>.</p>
-  </div>
-</footer>
-
-<script src="script.js"></script>
+<footer class="site-footer"><div class="wrapper footer-inner"><a href="index.html" class="footer-brand">LE<span>.</span></a><p>© <span id="year"></span> Leslie Essong Ewane.</p><div class="footer-links"><a href="contact.html">Contact ↗</a></div></div></footer>
+<script src="script.js" defer></script>
 </body>
 </html>
