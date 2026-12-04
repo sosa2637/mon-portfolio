@@ -1,152 +1,93 @@
-// ==============================
-// ANNÉE AUTOMATIQUE FOOTER
-// ==============================
+// Footer : année dynamique
 const yearSpan = document.getElementById("year");
-if (yearSpan) {
-  yearSpan.textContent = new Date().getFullYear();
-}
+if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
-// ==============================
-// LIGHTBOX GALLERY PRO (UI / DESIGN)
-// ==============================
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.querySelector(".lightbox-img");
-const btnClose = document.querySelector(".lightbox-close");
-const btnPrev = document.querySelector(".lightbox-prev");
-const btnNext = document.querySelector(".lightbox-next");
+// Navigation mobile accessible
+(() => {
+  const button = document.querySelector(".hamburger");
+  const nav = document.querySelector(".nav");
+  const overlay = document.querySelector(".nav-overlay");
+  if (!button || !nav) return;
 
-let gallery = [];
-let currentIndex = 0;
+  const closeMenu = () => {
+    button.classList.remove("active");
+    nav.classList.remove("active");
+    overlay?.classList.remove("active");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Ouvrir le menu");
+    document.body.classList.remove("menu-open");
+  };
 
-// Sécurité si la lightbox n’existe pas sur la page
-if (lightbox && lightboxImg && btnClose && btnPrev && btnNext) {
+  const openMenu = () => {
+    button.classList.add("active");
+    nav.classList.add("active");
+    overlay?.classList.add("active");
+    button.setAttribute("aria-expanded", "true");
+    button.setAttribute("aria-label", "Fermer le menu");
+    document.body.classList.add("menu-open");
+  };
 
-  document.querySelectorAll(".lightbox-link").forEach(link => {
-    link.addEventListener("click", e => {
-      e.preventDefault();
-
-      const group = link.dataset.gallery;
-      if (!group) return;
-
-      gallery = Array.from(
-        document.querySelectorAll(`[data-gallery="${group}"]`)
-      ).map(a => a.getAttribute("href"));
-
-      currentIndex = gallery.indexOf(link.getAttribute("href"));
-      openLightbox();
-    });
+  button.addEventListener("click", () =>
+    button.getAttribute("aria-expanded") === "true" ? closeMenu() : openMenu()
+  );
+  overlay?.addEventListener("click", closeMenu);
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
   });
-
-  function openLightbox() {
-    lightbox.classList.add("active");
-    lightboxImg.src = gallery[currentIndex];
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove("active");
-    document.body.style.overflow = "";
-  }
-
-  btnClose.addEventListener("click", closeLightbox);
-
-  lightbox.addEventListener("click", e => {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  btnPrev.addEventListener("click", () => {
-    currentIndex = (currentIndex - 1 + gallery.length) % gallery.length;
-    lightboxImg.src = gallery[currentIndex];
-  });
-
-  btnNext.addEventListener("click", () => {
-    currentIndex = (currentIndex + 1) % gallery.length;
-    lightboxImg.src = gallery[currentIndex];
-  });
-
-  document.addEventListener("keydown", e => {
-    if (!lightbox.classList.contains("active")) return;
-
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") btnPrev.click();
-    if (e.key === "ArrowRight") btnNext.click();
-  });
-}
-
-// ==============================
-// PRÉCHARGEMENT DES IMAGES UI
-// ==============================
-(function preloadLightboxImages() {
-  const links = document.querySelectorAll(".lightbox-link");
-  if (!links.length) return;
-
-  const cache = new Set();
-
-  links.forEach(link => {
-    const src = link.getAttribute("href");
-    if (!src || cache.has(src)) return;
-
-    const img = new Image();
-    img.src = src;
-    cache.add(src);
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 700) closeMenu();
   });
 })();
 
-// ==============================
-// MENU HAMBURGER FULLSCREEN
-// ==============================
-(function () {
-  const hamburger = document.querySelector(".hamburger");
-  const nav = document.querySelector(".nav");
-  const overlay = document.querySelector(".nav-overlay");
+// Galerie : lightbox avec navigation clavier et contrôle des liens
+(() => {
+  const lightbox = document.getElementById("lightbox");
+  const image = document.querySelector(".lightbox-img");
+  const close = document.querySelector(".lightbox-close");
+  const previous = document.querySelector(".lightbox-prev");
+  const next = document.querySelector(".lightbox-next");
+  if (!lightbox || !image || !close || !previous || !next) return;
 
-  if (!hamburger || !nav) return;
+  let images = [];
+  let index = 0;
+  const show = () => {
+    image.src = images[index];
+    image.alt = `Capture ${index + 1} sur ${images.length}`;
+  };
+  const open = () => {
+    if (!images.length) return;
+    show();
+    lightbox.classList.add("active");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    close.focus();
+  };
+  const dismiss = () => {
+    lightbox.classList.remove("active");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    image.removeAttribute("src");
+  };
 
-  function openMenu() {
-    hamburger.classList.add("active");
-    hamburger.setAttribute("aria-expanded", "true");
-    nav.classList.add("active");
-    if (overlay) overlay.classList.add("active");
-    document.body.classList.add("menu-open");
-  }
-
-  function closeMenu() {
-    hamburger.classList.remove("active");
-    hamburger.setAttribute("aria-expanded", "false");
-    nav.classList.remove("active");
-    if (overlay) overlay.classList.remove("active");
-    document.body.classList.remove("menu-open");
-  }
-
-  function toggleMenu() {
-    nav.classList.contains("active") ? closeMenu() : openMenu();
-  }
-
-  // Clic hamburger
-  hamburger.addEventListener("click", e => {
-    e.stopPropagation();
-    toggleMenu();
+  document.querySelectorAll(".lightbox-link").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      const group = link.dataset.gallery;
+      images = Array.from(document.querySelectorAll(`[data-gallery="${group}"]`))
+        .map(item => item.getAttribute("href")).filter(Boolean);
+      index = Math.max(0, images.indexOf(link.getAttribute("href")));
+      open();
+    });
   });
-
-  // Clic overlay
-  if (overlay) {
-    overlay.addEventListener("click", closeMenu);
-  }
-
-  // Échap
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") closeMenu();
+  close.addEventListener("click", dismiss);
+  lightbox.addEventListener("click", event => { if (event.target === lightbox) dismiss(); });
+  previous.addEventListener("click", () => { index = (index - 1 + images.length) % images.length; show(); });
+  next.addEventListener("click", () => { index = (index + 1) % images.length; show(); });
+  document.addEventListener("keydown", event => {
+    if (!lightbox.classList.contains("active")) return;
+    if (event.key === "Escape") dismiss();
+    if (event.key === "ArrowLeft") previous.click();
+    if (event.key === "ArrowRight") next.click();
   });
-
-  // Click hors header
-  document.addEventListener("click", e => {
-    const header = document.querySelector(".site-header");
-    if (header && !header.contains(e.target)) {
-      closeMenu();
-    }
-  });
-
-  // ⚠️ IMPORTANT
-  // On NE bloque PAS les clics sur les liens
-  // Le navigateur gère la navigation naturellement
 })();
