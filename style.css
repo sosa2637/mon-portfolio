@@ -189,3 +189,12 @@ body::before{
  .featured-card{animation:rise-in .7s both}
 }
 @keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* Aperçus réels des projets */
+.project-preview-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .7s cubic-bezier(.2,.75,.25,1),filter .4s}
+.featured-card:hover .project-preview-image,.project-card:hover .project-preview-image{transform:scale(1.045)}
+.art-lmhi .project-preview-image,.project-art-lmhi .project-preview-image{filter:brightness(.62) saturate(.82)}
+.art-photo .project-preview-image,.project-art-photo .project-preview-image{filter:brightness(.58) saturate(.82)}
+.art-lmhi::after,.art-photo::after,.project-art-lmhi::after,.project-art-photo::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(9,7,15,.58),rgba(9,7,15,.08) 75%)}
+.art-wordmark,.art-caption,.art-lines,.photo-frame-label,.photo-frame-sub,.photo-frame-shape,.project-art-lmhi>span,.project-art-photo>span{z-index:1;position:relative}
+.project-art-lmhi>span,.project-art-photo>span{position:relative}
