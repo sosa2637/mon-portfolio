@@ -1,6 +1,6 @@
 // Vercel Serverless Function — envoi du formulaire via Zoho Mail SMTP
 const nodemailer = require("nodemailer");
-const EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -64,7 +64,7 @@ module.exports = async function handler(req, res) {
         "Sujet : " + subject,
         "",
         message
-      ].join("\\n")
+      ].join("\n")
     });
 
     return res.status(200).json({ ok: true, message: "Votre message a bien été envoyé. Merci !" });
