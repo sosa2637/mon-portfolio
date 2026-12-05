@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="theme-color" content="#08070d" />
+  <meta property="og:type" content="website" /><meta property="og:title" content="Contact — Leslie Essong Ewane" /><meta property="og:description" content="Discutons de votre projet web ou d'une opportunité professionnelle." /><meta property="og:url" content="https://portfolio.leslieewane.ca/contact.html" /><meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://portfolio.leslieewane.ca/contact.html" />
 <meta name="description" content="Contacter Leslie Essong Ewane pour une opportunité ou un projet web." />
 <title>Contact — Leslie Essong Ewane</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,6 +19,19 @@
 <section class="page-intro"><p class="section-label">Parlons de votre idée — 01</p><h1 class="section-title">Une idée, une équipe,<br /><span>une prochaine étape.</span></h1><p class="section-intro">Vous avez un projet web, une opportunité de stage ou souhaitez simplement échanger ? Je serai heureux de discuter avec vous.</p></section>
 <div class="card contact-card"><div><p class="section-label">Restons en contact</p><h2>Faisons connaissance.</h2><p>Le meilleur point de départ, c'est une conversation. Écrivez-moi quelques lignes pour me présenter votre besoin ou votre opportunité.</p><div class="contact-chips"><span class="chip">Québec, Canada</span><span class="chip">Ouvert aux opportunités</span></div></div>
 <div><a href="mailto:contact@leslieewane.ca" class="btn">Envoyer un e-mail ↗</a><a href="https://www.linkedin.com/in/leslie26" target="_blank" rel="noopener noreferrer" class="btn ghost">LinkedIn ↗</a><a href="https://github.com/sosa2637" target="_blank" rel="noopener noreferrer" class="btn ghost">GitHub ↗</a></div></div>
+
+<section class="contact-form-section">
+  <div class="contact-form-heading"><p class="section-label">Votre message — 02</p><h2>Parlons de votre<br /><span>prochaine étape.</span></h2><p>Décrivez votre projet ou votre opportunité. Votre message sera transmis directement depuis ce formulaire.</p></div>
+  <form class="contact-form" id="contact-form">
+    <div class="form-row"><label for="contact-name">Votre nom</label><input id="contact-name" name="name" autocomplete="name" required maxlength="100" placeholder="Nom et prénom" /></div>
+    <div class="form-row"><label for="contact-email">Votre adresse e-mail</label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="nom@exemple.com" /></div>
+    <div class="form-row"><label for="contact-subject">Objet de votre message</label><select id="contact-subject" name="subject" required><option value="">Choisir un sujet</option><option>Projet de site web</option><option>Design UI / UX</option><option>Opportunité professionnelle</option><option>Autre demande</option></select></div>
+    <div class="form-row"><label for="contact-message">Votre message</label><textarea id="contact-message" name="message" rows="5" required maxlength="3000" placeholder="Quelques mots sur votre besoin, vos objectifs ou votre opportunité..."></textarea></div>
+    <div class="form-trap" aria-hidden="true"><label for="contact-website">Ne pas remplir</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off" /></div>
+    <button class="btn" type="submit">Envoyer mon message <span aria-hidden="true">↗</span></button>
+    <p class="form-note" id="contact-form-note" role="status">Votre message sera envoyé de manière sécurisée. Vos coordonnées serviront uniquement à répondre à votre demande.</p>
+  </form>
+</section>
 </main>
 <footer class="site-footer"><div class="wrapper footer-inner"><a href="/index.html" class="footer-brand">LE<span>.</span></a><p>© <span id="year"></span> Leslie Essong Ewane. Fait avec intention.</p><div class="footer-links"><a href="https://github.com/sosa2637" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/leslie26" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></footer>
 <script src="script.js" defer></script></body></html>

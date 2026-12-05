@@ -91,3 +91,44 @@ if (yearSpan) yearSpan.textContent = new Date().getFullYear();
     if (event.key === "ArrowRight") next.click();
   });
 })();
+
+// Export CV : ouvre la boîte d'impression du navigateur (option "Enregistrer en PDF").
+document.querySelector("[data-print-cv]")?.addEventListener("click", () => window.print());
+
+
+// Formulaire de contact : envoi direct via l'API Vercel.
+(() => {
+ const form=document.getElementById("contact-form");
+ if(!form) return;
+ const note=document.getElementById("contact-form-note");
+ const button=form.querySelector('button[type="submit"]');
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!form.reportValidity()) return;
+  const data=new FormData(form);
+  const payload={name:String(data.get("name")||"").trim(),email:String(data.get("email")||"").trim(),subject:String(data.get("subject")||"").trim(),message:String(data.get("message")||"").trim(),website:String(data.get("website")||"").trim()};
+  if(button){button.disabled=true;button.textContent="Envoi en cours…";}
+  if(note) note.textContent="Envoi de votre message…";
+  try{
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),20000);
+   let response;
+   let result={};
+   try{
+    response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:controller.signal});
+    result=await response.json().catch(()=>({}));
+   }finally{
+    clearTimeout(timeout);
+   }
+   if(!response.ok || result.ok!==true) throw new Error(result.message||"L'envoi n'a pas pu être confirmé. Réessayez ou écrivez directement à contact@leslieewane.ca.");
+   form.reset();
+   if(note) note.textContent=result.message||"Votre message a bien été envoyé. Merci !";
+   if(note) note.classList.add("form-success");
+  }catch(error){
+   if(note) note.textContent=error.name==="AbortError"?"Le délai d'envoi est dépassé. Votre message est conservé : réessayez ou écrivez directement à contact@leslieewane.ca.":(error.message||"Impossible d'envoyer le message. Vous pouvez écrire à contact@leslieewane.ca.");
+   if(note) note.classList.remove("form-success");
+  }finally{
+   if(button){button.disabled=false;button.innerHTML='Envoyer mon message <span aria-hidden="true">↗</span>';}
+  }
+ });
+})();
