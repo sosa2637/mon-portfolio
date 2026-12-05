@@ -480,3 +480,15 @@ main.wrapper{padding-top:25px;padding-bottom:105px}
   .project-links a { display: inline-flex; min-height: 38px; align-items: center; }
   .cv-container { width: calc(100% - 28px) !important; margin: 20px auto !important; padding: 24px 19px !important; }
 }
+
+
+/* FIX FINAL — le voile mobile ne doit jamais recouvrir l'en-tête */
+@media (max-width: 760px) {
+  .site-header { position: sticky !important; top: 0; z-index: 1500 !important; }
+  .site-header .header-inner { position: relative; z-index: 1501; }
+  .site-header .header-inner > .nav { z-index: 1503 !important; }
+  .site-header .hamburger { z-index: 1504 !important; }
+  .nav-overlay { z-index: 1400 !important; }
+  .site-header .header-inner > .nav.active { pointer-events: auto !important; }
+  .site-header .header-inner > .nav.active a { pointer-events: auto !important; }
+}
