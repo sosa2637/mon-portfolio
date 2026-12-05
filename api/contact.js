@@ -1,5 +1,6 @@
-// Vercel Serverless Function — contact form via Resend
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Vercel Serverless Function — envoi du formulaire via Zoho Mail SMTP
+const nodemailer = require("nodemailer");
+const EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -10,14 +11,16 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ ok: false, message: "Méthode non autorisée." });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.CONTACT_FROM_EMAIL;
+  const host = process.env.ZOHO_SMTP_HOST;
+  const port = Number(process.env.ZOHO_SMTP_PORT || 465);
+  const user = process.env.ZOHO_SMTP_USER;
+  const password = process.env.ZOHO_SMTP_PASSWORD;
   const to = process.env.CONTACT_TO_EMAIL || "contact@leslieewane.ca";
 
-  if (!apiKey || !from) {
+  if (!host || !user || !password || ![465, 587].includes(port)) {
     return res.status(503).json({
       ok: false,
-      message: "Le formulaire n'est pas encore configuré. Merci d'utiliser le lien e-mail."
+      message: "Le formulaire n'est pas encore configuré. Vous pouvez écrire directement à contact@leslieewane.ca."
     });
   }
 
@@ -38,44 +41,38 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: "Bearer " + apiKey,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: email,
-        subject: "[Portfolio] " + subject,
-        text: [
-          "Nouveau message depuis le portfolio",
-          "",
-          "Nom : " + name,
-          "E-mail : " + email,
-          "Sujet : " + subject,
-          "",
-          message
-        ].join("\n")
-      })
+    const transporter = nodemailer.createTransport({
+      host,
+      port,
+      secure: port === 465,
+      auth: { user, pass: password },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000
     });
 
-    if (!response.ok) {
-      const detail = await response.text();
-      console.error("Resend error:", response.status, detail);
-      return res.status(502).json({
-        ok: false,
-        message: "L'envoi a échoué. Réessayez plus tard ou contactez-moi par e-mail."
-      });
-    }
+    await transporter.sendMail({
+      from: { name: "Portfolio — Leslie Essong Ewane", address: user },
+      to,
+      replyTo: { name, address: email },
+      subject: "[Portfolio] " + subject,
+      text: [
+        "Nouveau message depuis le portfolio",
+        "",
+        "Nom : " + name,
+        "E-mail : " + email,
+        "Sujet : " + subject,
+        "",
+        message
+      ].join("\\n")
+    });
 
     return res.status(200).json({ ok: true, message: "Votre message a bien été envoyé. Merci !" });
   } catch (error) {
-    console.error("Contact API error:", error);
-    return res.status(500).json({
+    console.error("Zoho SMTP error:", error && error.message ? error.message : error);
+    return res.status(502).json({
       ok: false,
-      message: "Une erreur est survenue. Réessayez plus tard."
+      message: "L'envoi a échoué. Réessayez plus tard ou contactez-moi directement par e-mail."
     });
   }
 };
