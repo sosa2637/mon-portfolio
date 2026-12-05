@@ -554,3 +554,9 @@ main.wrapper{padding-top:25px;padding-bottom:105px}
 .contact-form .btn{justify-self:start;cursor:pointer}
 .form-note{font-size:.72rem;color:var(--muted);line-height:1.65;margin:0}
 @media(max-width:760px){.services-section .section-heading{grid-template-columns:1fr;gap:12px}.services-grid{grid-template-columns:1fr}.service-card{min-height:0}.contact-form-section{grid-template-columns:1fr;padding:24px 19px}.contact-form .btn{width:100%;justify-content:center}}
+
+
+/* Formulaire connecté : anti-spam discret et retours d'envoi */
+.form-trap{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.contact-form button:disabled{opacity:.65;cursor:wait}
+.form-note.form-success{color:#8ee0b0}
