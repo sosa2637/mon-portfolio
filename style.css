@@ -702,3 +702,37 @@ main.wrapper{padding-top:25px;padding-bottom:105px}
 .case-tech-panel>span{grid-column:auto}
 .case-store-details{padding-bottom:65px}
 }
+
+
+/* CASE STUDY — LA BOBINE / REACT FILMS 2025 */
+.project-art-films{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 70% 25%,rgba(168,121,255,.38),transparent 38%),linear-gradient(135deg,#151124,#090910 72%);min-height:190px}
+.project-art-films:before,.project-art-films:after{content:"";position:absolute;border:1px solid rgba(202,181,255,.22);border-radius:50%;width:240px;height:240px;right:-45px;top:-115px;z-index:-1}
+.project-art-films:after{width:330px;height:330px;right:-90px;top:-160px}
+.films-card-mark{font:800 clamp(1.8rem,4vw,3rem)/.95 var(--display);letter-spacing:-.08em;color:#f4f0e8;z-index:1}
+.films-card-mark span{color:#a879ff}
+.films-card-orbit{position:absolute;width:150px;height:150px;border:1px solid rgba(168,121,255,.5);border-radius:50%;right:13%;bottom:-100px;box-shadow:0 0 55px rgba(168,121,255,.18)}
+.films-visual{position:relative;min-height:360px;height:clamp(340px,43vw,560px);overflow:hidden;display:grid;place-items:center;border:1px solid rgba(202,181,255,.18);border-radius:18px;background:radial-gradient(ellipse at 50% 10%,rgba(168,121,255,.24),transparent 48%),#0b0912;box-shadow:0 30px 90px rgba(0,0,0,.4)}
+.films-visual-glow{position:absolute;width:70%;height:70%;border-radius:50%;background:rgba(135,84,237,.13);filter:blur(65px)}
+.films-screen{position:relative;z-index:1;width:84%;max-width:510px;padding:18px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:linear-gradient(145deg,rgba(29,24,44,.96),rgba(12,10,19,.97));box-shadow:0 24px 70px rgba(0,0,0,.5);transform:rotate(-2deg)}
+.films-screen-top,.films-screen-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#c9bddf;font-size:.55rem;letter-spacing:.16em;font-weight:700}
+.films-screen-top span:first-child{font:800 1.1rem var(--display);letter-spacing:-.07em;color:#fff}
+.films-poster-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
+.films-poster{min-height:205px;padding:12px 10px;display:flex;flex-direction:column;justify-content:space-between;border-radius:5px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.28)}
+.films-poster>span{font-size:.55rem;letter-spacing:.15em;opacity:.7}
+.films-poster b{font:800 clamp(.85rem,1.8vw,1.3rem)/.98 var(--display);letter-spacing:-.055em}
+.films-poster small{font-size:.5rem;letter-spacing:.15em}
+.films-poster-one{background:linear-gradient(155deg,#c18a5c,#6b3158 52%,#171225);color:#fff1e8}
+.films-poster-two{background:linear-gradient(155deg,#8d9cbd,#3d426e 50%,#151326);color:#f1f0ff}
+.films-poster-three{background:linear-gradient(155deg,#d4b66d,#7c563d 50%,#241b22);color:#fff6df}
+.films-screen-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+.films-screen-bottom strong{font:800 .95rem var(--display);letter-spacing:-.06em;color:#fff}
+.films-screen-bottom strong span{color:#a879ff}
+.films-screen-bottom i{font-style:normal;font-size:.48rem;letter-spacing:.12em;color:#a79bb9}
+.case-films-study .films-visual .art-caption{z-index:2;left:20px;bottom:17px}
+.films-feature-photo{background:radial-gradient(circle at 50% 45%,#2b2143,#0d0b13)}
+.films-feature-photo img{object-fit:contain;padding:clamp(45px,8vw,95px);filter:drop-shadow(0 15px 35px rgba(0,0,0,.45))}
+.case-note{margin:0 0 clamp(55px,8vw,95px);padding:22px 25px;border:1px solid rgba(168,121,255,.25);border-radius:12px;background:rgba(168,121,255,.055)}
+.case-note p{margin:0;color:var(--muted);font-size:.83rem;line-height:1.8}
+.case-note strong{color:#d9c8ff}
+@media(max-width:800px){.films-visual{height:390px;min-height:300px}}
+@media(max-width:560px){.films-visual{height:300px;min-height:280px}.films-screen{width:88%;padding:12px}.films-poster{min-height:155px;padding:9px 7px}.films-screen-top span:first-child{font-size:.9rem}.films-screen-top span:last-child{font-size:.43rem}.films-screen-bottom i{font-size:.4rem}.films-feature-photo img{padding:45px}}
