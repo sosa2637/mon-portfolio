@@ -1,0 +1,9 @@
+{
+  "name": "leslie-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio professionnel de Leslie Essong Ewane",
+  "dependencies": {
+    "nodemailer": "^7.0.10"
+  }
+}
