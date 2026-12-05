@@ -96,22 +96,31 @@ if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 document.querySelector("[data-print-cv]")?.addEventListener("click", () => window.print());
 
 
-// Formulaire de contact : prépare un courriel dans l'application de messagerie de l'utilisateur.
+// Formulaire de contact : envoi direct via l'API Vercel.
 (() => {
  const form=document.getElementById("contact-form");
  if(!form) return;
  const note=document.getElementById("contact-form-note");
- form.addEventListener("submit",event=>{
+ const button=form.querySelector('button[type="submit"]');
+ form.addEventListener("submit",async event=>{
   event.preventDefault();
   if(!form.reportValidity()) return;
   const data=new FormData(form);
-  const name=String(data.get("name")||"").trim();
-  const email=String(data.get("email")||"").trim();
-  const subject=String(data.get("subject")||"").trim();
-  const message=String(data.get("message")||"").trim();
-  const body=["Bonjour,","",message,"","—","Nom : "+name,"E-mail : "+email].join("\\n");
-  const url="mailto:contact@leslieewane.ca?subject="+encodeURIComponent("[Portfolio] "+subject)+"&body="+encodeURIComponent(body);
-  if(note) note.textContent="Votre application de messagerie va s'ouvrir avec le message prérempli. Pensez à vérifier puis à envoyer le courriel.";
-  window.location.href=url;
+  const payload={name:String(data.get("name")||"").trim(),email:String(data.get("email")||"").trim(),subject:String(data.get("subject")||"").trim(),message:String(data.get("message")||"").trim(),website:String(data.get("website")||"").trim()};
+  if(button){button.disabled=true;button.textContent="Envoi en cours…";}
+  if(note) note.textContent="Envoi de votre message…";
+  try{
+   const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok) throw new Error(result.message||"L'envoi a échoué. Réessayez plus tard.");
+   form.reset();
+   if(note) note.textContent=result.message||"Votre message a bien été envoyé. Merci !";
+   if(note) note.classList.add("form-success");
+  }catch(error){
+   if(note) note.textContent=error.message||"Impossible d'envoyer le message. Vous pouvez écrire à contact@leslieewane.ca.";
+   if(note) note.classList.remove("form-success");
+  }finally{
+   if(button){button.disabled=false;button.innerHTML='Envoyer mon message <span aria-hidden="true">↗</span>';}
+  }
  });
 })();
