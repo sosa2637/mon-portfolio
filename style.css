@@ -400,3 +400,83 @@ main.wrapper{padding-top:25px;padding-bottom:105px}
  .contact-card{grid-template-columns:1fr;padding:27px}
  .contact-card .btn{width:100%;box-sizing:border-box}
 }
+
+
+/* CORRECTIFS MOBILE — navigation, débordements et lisibilité */
+@media (max-width: 760px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+  .site-header { position: sticky; top: 0; z-index: 1000; }
+  .site-header .header-inner {
+    width: calc(100% - 32px) !important;
+    min-height: 68px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 44px !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .site-header .logo { min-width: 0; gap: 9px; }
+  .site-header .logo-mark { font-size: 1.2rem; }
+  .site-header .logo-text { font-size: .72rem; }
+  .site-header .logo-text small { font-size: .54rem; letter-spacing: .08em; }
+  .site-header .hamburger {
+    display: flex !important;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    position: relative;
+    z-index: 1202 !important;
+    width: 42px;
+    height: 42px;
+  }
+  .site-header .header-inner > .nav {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 1201 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 100vh;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 25px !important;
+    padding: 90px 24px 35px !important;
+    background: rgba(8,7,13,.985) !important;
+    transform: translate3d(0,-110%,0) !important;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .35s ease, visibility .35s ease !important;
+  }
+  .site-header .header-inner > .nav.active {
+    transform: translate3d(0,0,0) !important;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .site-header .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    font-size: 1.2rem !important;
+    line-height: 1.3;
+  }
+  .site-header .nav-cta { margin-top: 8px; padding: 12px 20px !important; }
+  .nav-overlay { z-index: 1200 !important; }
+  body.menu-open { overflow: hidden !important; }
+  .page-intro { padding: 28px 0 22px !important; }
+  .page-intro .section-title { font-size: clamp(2.35rem, 10.5vw, 3.5rem) !important; line-height: 1.08; }
+  .page-intro .section-intro { font-size: .9rem !important; line-height: 1.75 !important; }
+  .projects-subtitle { margin: 34px 0 17px !important; font-size: 1.2rem !important; }
+  .projects-grid { grid-template-columns: minmax(0,1fr) !important; gap: 18px !important; }
+  .project-card { min-width: 0; }
+  .project-art { height: clamp(175px, 55vw, 235px) !important; }
+  .project-card .project-tag, .project-card h3, .project-card p,
+  .project-card .project-meta, .project-card .project-links {
+    margin-left: 19px !important; margin-right: 19px !important;
+  }
+  .project-card h3 { font-size: 1.2rem !important; }
+  .project-card p { font-size: .88rem; line-height: 1.7; }
+  .project-links { gap: 14px !important; flex-wrap: wrap; }
+  .project-links a { display: inline-flex; min-height: 38px; align-items: center; }
+  .cv-container { width: calc(100% - 28px) !important; margin: 20px auto !important; padding: 24px 19px !important; }
+}
