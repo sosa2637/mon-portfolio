@@ -492,3 +492,36 @@ main.wrapper{padding-top:25px;padding-bottom:105px}
   .site-header .header-inner > .nav.active { pointer-events: auto !important; }
   .site-header .header-inner > .nav.active a { pointer-events: auto !important; }
 }
+
+
+/* PORTFOLIO COMPLET — études de cas, actions CV et impression */
+.case-hero{padding:clamp(38px,7vw,82px) 0 34px}
+.case-hero h1{font:800 clamp(2.8rem,7vw,5.8rem)/1.02 var(--display);letter-spacing:-.075em;margin:15px 0 20px}
+.case-hero h1 span{color:var(--accent)}
+.case-lead{max-width:760px;color:var(--muted);font-size:1.02rem;line-height:1.85}
+.case-cover{height:clamp(210px,38vw,430px);overflow:hidden;border:1px solid var(--line);border-radius:18px;margin:30px 0 42px;background:var(--bg-soft)}
+.case-cover img{width:100%;height:100%;object-fit:cover}
+.case-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.6fr);gap:24px;align-items:start}
+.case-content,.case-aside{padding:clamp(22px,4vw,34px);border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+.case-content h2,.case-aside h2{font:700 1.2rem var(--display);margin:0 0 12px}
+.case-content p{color:var(--muted);line-height:1.85;margin:0 0 25px}
+.case-content ul{padding-left:20px;color:var(--muted);line-height:1.9;margin:0 0 25px}
+.case-aside dl{display:grid;gap:14px}
+.case-aside dt{font-size:.65rem;color:var(--accent);text-transform:uppercase;letter-spacing:.13em;font-weight:700}
+.case-aside dd{color:var(--text);font-size:.86rem;margin:3px 0 0}
+.case-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.case-actions .btn{min-width:155px}
+.cv-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;width:min(900px,calc(100% - 40px));margin:34px auto -35px}
+.cv-actions .btn{cursor:pointer}
+@media(max-width:700px){.case-grid{grid-template-columns:1fr}.case-cover{margin:22px 0 25px}.cv-actions{width:calc(100% - 30px);margin:25px auto -8px}.cv-actions .btn{width:100%}}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff!important;color:#18202b!important;padding:0!important}
+ .site-header,.nav-overlay,.site-footer,.cv-actions{display:none!important}
+ .cv-container{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;color:#18202b!important}
+ .cv-container h1,.cv-container h3{color:#18202b!important}
+ .cv-container h2{color:#263f5b!important;border-color:#cbd5e1!important}
+ .cv-container p,.cv-container li,.cv-container .info{color:#303a46!important}
+ .cv-container a{color:#263f5b!important;text-decoration:none!important}
+ .cv-container section{break-inside:avoid;margin-top:18px!important}
+}
