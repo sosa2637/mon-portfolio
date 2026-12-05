@@ -94,3 +94,24 @@ if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
 // Export CV : ouvre la boîte d'impression du navigateur (option "Enregistrer en PDF").
 document.querySelector("[data-print-cv]")?.addEventListener("click", () => window.print());
+
+
+// Formulaire de contact : prépare un courriel dans l'application de messagerie de l'utilisateur.
+(() => {
+ const form=document.getElementById("contact-form");
+ if(!form) return;
+ const note=document.getElementById("contact-form-note");
+ form.addEventListener("submit",event=>{
+  event.preventDefault();
+  if(!form.reportValidity()) return;
+  const data=new FormData(form);
+  const name=String(data.get("name")||"").trim();
+  const email=String(data.get("email")||"").trim();
+  const subject=String(data.get("subject")||"").trim();
+  const message=String(data.get("message")||"").trim();
+  const body=["Bonjour,","",message,"","—","Nom : "+name,"E-mail : "+email].join("\\n");
+  const url="mailto:contact@leslieewane.ca?subject="+encodeURIComponent("[Portfolio] "+subject)+"&body="+encodeURIComponent(body);
+  if(note) note.textContent="Votre application de messagerie va s'ouvrir avec le message prérempli. Pensez à vérifier puis à envoyer le courriel.";
+  window.location.href=url;
+ });
+})();
