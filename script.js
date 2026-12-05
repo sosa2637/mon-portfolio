@@ -91,3 +91,6 @@ if (yearSpan) yearSpan.textContent = new Date().getFullYear();
     if (event.key === "ArrowRight") next.click();
   });
 })();
+
+// Export CV : ouvre la boîte d'impression du navigateur (option "Enregistrer en PDF").
+document.querySelector("[data-print-cv]")?.addEventListener("click", () => window.print());
