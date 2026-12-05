@@ -110,14 +110,22 @@ document.querySelector("[data-print-cv]")?.addEventListener("click", () => windo
   if(button){button.disabled=true;button.textContent="Envoi en cours…";}
   if(note) note.textContent="Envoi de votre message…";
   try{
-   const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-   const result=await response.json().catch(()=>({}));
-   if(!response.ok) throw new Error(result.message||"L'envoi a échoué. Réessayez plus tard.");
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),20000);
+   let response;
+   let result={};
+   try{
+    response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:controller.signal});
+    result=await response.json().catch(()=>({}));
+   }finally{
+    clearTimeout(timeout);
+   }
+   if(!response.ok || result.ok!==true) throw new Error(result.message||"L'envoi n'a pas pu être confirmé. Réessayez ou écrivez directement à contact@leslieewane.ca.");
    form.reset();
    if(note) note.textContent=result.message||"Votre message a bien été envoyé. Merci !";
    if(note) note.classList.add("form-success");
   }catch(error){
-   if(note) note.textContent=error.message||"Impossible d'envoyer le message. Vous pouvez écrire à contact@leslieewane.ca.";
+   if(note) note.textContent=error.name==="AbortError"?"Le délai d'envoi est dépassé. Votre message est conservé : réessayez ou écrivez directement à contact@leslieewane.ca.":(error.message||"Impossible d'envoyer le message. Vous pouvez écrire à contact@leslieewane.ca.");
    if(note) note.classList.remove("form-success");
   }finally{
    if(button){button.disabled=false;button.innerHTML='Envoyer mon message <span aria-hidden="true">↗</span>';}
