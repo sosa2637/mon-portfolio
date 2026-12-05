@@ -52,3 +52,20 @@ h3 {
     margin-top: 20px;
     font-size: 18px;
 }
+
+
+/* CV — feuille de style cohérente avec l'identité du portfolio */
+body{font-family:'DM Sans',sans-serif!important;background:#08070d!important;color:#f4f0e8!important;padding:0!important}
+.cv-container{width:min(900px,calc(100% - 40px))!important;margin:58px auto!important;background:linear-gradient(145deg,#171321,#100d17)!important;color:#f4f0e8!important;border:1px solid rgba(168,121,255,.25)!important;border-radius:18px!important;padding:clamp(28px,5vw,58px)!important;box-shadow:0 28px 90px rgba(0,0,0,.35)!important}
+.cv-container>header{padding-bottom:26px;border-bottom:1px solid rgba(168,121,255,.3)}
+.cv-container h1{font:800 clamp(2rem,5vw,3.1rem)/1.1 'Manrope',sans-serif!important;letter-spacing:-.065em;color:#f4f0e8;margin:0 0 14px}
+.cv-container .info{font-size:.84rem!important;line-height:1.9!important;color:#aaa4b6!important;margin-bottom:0}
+.cv-container a{color:#c5a6ff!important;text-decoration:none}
+.cv-container a:hover{text-decoration:underline}
+.cv-container section{margin-top:32px!important}
+.cv-container h2{font:700 .78rem 'Manrope',sans-serif!important;text-transform:uppercase;letter-spacing:.16em;color:#bd9bff!important;border-bottom:1px solid rgba(168,121,255,.28)!important;padding-bottom:11px!important;margin:0 0 15px!important}
+.cv-container h3{font:700 1rem 'Manrope',sans-serif!important;color:#f4f0e8;margin:18px 0 5px!important}
+.cv-container p,.cv-container li{font-size:.86rem!important;line-height:1.8!important;color:#c2bbcc}
+.cv-container .list{padding-left:19px;margin-top:10px}
+.cv-container .list li{padding-left:4px;margin-bottom:5px}
+@media(max-width:700px){.cv-container{width:calc(100% - 30px)!important;margin:25px auto!important;padding:25px 20px!important}}
