@@ -834,3 +834,50 @@ main.wrapper{padding-top:25px;padding-bottom:105px}
   .featured-art,
   .featured-card-main .featured-art { height: 195px; }
 }
+
+
+/* MOBILE HERO — priorité au message, portrait en second plan */
+@media (max-width: 700px) {
+  .hero {
+    padding-top: 30px;
+    padding-bottom: 24px;
+  }
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .hero-copy {
+    order: 0;
+  }
+  .hero-visual {
+    order: 1;
+    min-height: 0;
+    width: 100%;
+    padding: 4px 0 10px;
+  }
+  .portrait-shell {
+    width: min(58vw, 220px);
+    aspect-ratio: 1 / 1;
+  }
+  .hero-title {
+    font-size: clamp(2.75rem, 11.5vw, 3.65rem);
+    line-height: 1.02;
+    margin: 12px 0 17px;
+  }
+  .hero-subtitle {
+    font-size: .9rem;
+    line-height: 1.7;
+  }
+  .hero-bottom {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 390px) {
+  .hero-title {
+    font-size: clamp(2.55rem, 11vw, 3.15rem);
+  }
+  .portrait-shell {
+    width: min(62vw, 210px);
+  }
+}
