@@ -107,8 +107,8 @@ document.querySelector("[data-print-cv]")?.addEventListener("click", () => windo
   if(!form.reportValidity()) return;
   const data=new FormData(form);
   const payload={name:String(data.get("name")||"").trim(),email:String(data.get("email")||"").trim(),subject:String(data.get("subject")||"").trim(),message:String(data.get("message")||"").trim(),website:String(data.get("website")||"").trim()};
-  if(button){button.disabled=true;button.textContent="Envoi en cours…";}
-  if(note) note.textContent="Envoi de votre message…";
+  if(button){button.disabled=true;button.textContent=document.documentElement.lang==="en"?"Sending…":"Envoi en cours…";}
+  if(note) note.textContent=document.documentElement.lang==="en"?"Sending your message…":"Envoi de votre message…";
   try{
    const controller=new AbortController();
    const timeout=setTimeout(()=>controller.abort(),20000);
@@ -122,13 +122,30 @@ document.querySelector("[data-print-cv]")?.addEventListener("click", () => windo
    }
    if(!response.ok || result.ok!==true) throw new Error(result.message||"L'envoi n'a pas pu être confirmé. Réessayez ou écrivez directement à contact@leslieewane.ca.");
    form.reset();
-   if(note) note.textContent=result.message||"Votre message a bien été envoyé. Merci !";
+   if(note) note.textContent=result.message||(document.documentElement.lang==="en"?"Your message has been sent. Thank you!":"Votre message a bien été envoyé. Merci !");
    if(note) note.classList.add("form-success");
   }catch(error){
    if(note) note.textContent=error.name==="AbortError"?"Le délai d'envoi est dépassé. Votre message est conservé : réessayez ou écrivez directement à contact@leslieewane.ca.":(error.message||"Impossible d'envoyer le message. Vous pouvez écrire à contact@leslieewane.ca.");
    if(note) note.classList.remove("form-success");
   }finally{
-   if(button){button.disabled=false;button.innerHTML='Envoyer mon message <span aria-hidden="true">↗</span>';}
+   if(button){button.disabled=false;button.innerHTML=document.documentElement.lang==='en'?'Send my message <span aria-hidden="true">↗</span>':'Envoyer mon message <span aria-hidden="true">↗</span>';}
   }
  });
+})();
+ 
+// Language switcher: keeps the visitor on the equivalent page.
+(() => {
+  const nav = document.querySelector(".nav");
+  if (!nav || nav.querySelector(".language-switch")) return;
+  const english = location.pathname === "/en" || location.pathname.startsWith("/en/");
+  const path = location.pathname.startsWith("/en/") ? location.pathname.slice(3) : location.pathname;
+  const target = english ? (path === "/" ? "/index.html" : path) : "/en" + (path === "/" ? "/index.html" : path);
+  const item = document.createElement("a");
+  item.className = "language-switch";
+  item.href = target;
+  item.setAttribute("aria-label", english ? "View website in French" : "View website in English");
+  item.innerHTML = english
+    ? '<span>EN</span><span class="language-divider">/</span><span>FR</span>'
+    : '<span class="language-active">FR</span><span class="language-divider">/</span><span>EN</span>';
+  nav.appendChild(item);
 })();
