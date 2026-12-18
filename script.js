@@ -138,7 +138,7 @@ document.querySelector("[data-print-cv]")?.addEventListener("click", () => windo
   const nav = document.querySelector(".nav");
   if (!nav || nav.querySelector(".language-switch")) return;
   const english = location.pathname === "/en" || location.pathname.startsWith("/en/");
-  const path = location.pathname.replace(/^\\/en\\//, "/");
+  const path = location.pathname.startsWith("/en/") ? location.pathname.slice(3) : location.pathname;
   const target = english ? (path === "/" ? "/index.html" : path) : "/en" + (path === "/" ? "/index.html" : path);
   const item = document.createElement("a");
   item.className = "language-switch";
