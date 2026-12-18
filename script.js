@@ -131,7 +131,7 @@ document.querySelector("[data-print-cv]")?.addEventListener("click", () => windo
     throw new Error(fallback);
    }
    form.reset();
-   if(note) note.textContent=result.message||(en?"Your message has been sent. Thank you!":"Votre message a bien été envoyé. Merci !");
+   if(note) note.textContent=en?"Your message has been sent. Thank you!":(result.message||"Votre message a bien été envoyé. Merci !");
    if(note) note.classList.add("form-success");
   }catch(error){
    if(note) note.textContent=error.name==="AbortError"
