@@ -96,19 +96,20 @@ if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 document.querySelector("[data-print-cv]")?.addEventListener("click", () => window.print());
 
 
-// Formulaire de contact : envoi direct via l'API Vercel.
+// Contact form: submit directly through the Vercel API.
 (() => {
  const form=document.getElementById("contact-form");
  if(!form) return;
  const note=document.getElementById("contact-form-note");
  const button=form.querySelector('button[type="submit"]');
+ const en=document.documentElement.lang==="en";
  form.addEventListener("submit",async event=>{
   event.preventDefault();
   if(!form.reportValidity()) return;
   const data=new FormData(form);
   const payload={name:String(data.get("name")||"").trim(),email:String(data.get("email")||"").trim(),subject:String(data.get("subject")||"").trim(),message:String(data.get("message")||"").trim(),website:String(data.get("website")||"").trim()};
-  if(button){button.disabled=true;button.textContent=document.documentElement.lang==="en"?"Sending…":"Envoi en cours…";}
-  if(note) note.textContent=document.documentElement.lang==="en"?"Sending your message…":"Envoi de votre message…";
+  if(button){button.disabled=true;button.textContent=en?"Sending…":"Envoi en cours…";}
+  if(note) note.textContent=en?"Sending your message…":"Envoi de votre message…";
   try{
    const controller=new AbortController();
    const timeout=setTimeout(()=>controller.abort(),20000);
@@ -120,19 +121,29 @@ document.querySelector("[data-print-cv]")?.addEventListener("click", () => windo
    }finally{
     clearTimeout(timeout);
    }
-   if(!response.ok || result.ok!==true) throw new Error(result.message||"L'envoi n'a pas pu être confirmé. Réessayez ou écrivez directement à contact@leslieewane.ca.");
+   if(!response.ok || result.ok!==true){
+    const fallback=en
+      ? (response.status===503?"The contact form is not configured yet. Please email contact@leslieewane.ca."
+        :response.status===400?"Please check the form fields and try again."
+        :response.status===502?"Message delivery failed. Please try again later or email contact@leslieewane.ca."
+        :"Your message could not be confirmed. Please try again or email contact@leslieewane.ca.")
+      :(result.message||"L'envoi n'a pas pu être confirmé. Réessayez ou écrivez directement à contact@leslieewane.ca.");
+    throw new Error(fallback);
+   }
    form.reset();
-   if(note) note.textContent=result.message||(document.documentElement.lang==="en"?"Your message has been sent. Thank you!":"Votre message a bien été envoyé. Merci !");
+   if(note) note.textContent=en?"Your message has been sent. Thank you!":(result.message||"Votre message a bien été envoyé. Merci !");
    if(note) note.classList.add("form-success");
   }catch(error){
-   if(note) note.textContent=error.name==="AbortError"?"Le délai d'envoi est dépassé. Votre message est conservé : réessayez ou écrivez directement à contact@leslieewane.ca.":(error.message||"Impossible d'envoyer le message. Vous pouvez écrire à contact@leslieewane.ca.");
+   if(note) note.textContent=error.name==="AbortError"
+    ?(en?"The request timed out. Please try again or email contact@leslieewane.ca.":"Le délai d'envoi est dépassé. Votre message est conservé : réessayez ou écrivez directement à contact@leslieewane.ca.")
+    :(error.message||(en?"Unable to send your message. Please email contact@leslieewane.ca.":"Impossible d'envoyer le message. Vous pouvez écrire à contact@leslieewane.ca."));
    if(note) note.classList.remove("form-success");
   }finally{
-   if(button){button.disabled=false;button.innerHTML=document.documentElement.lang==='en'?'Send my message <span aria-hidden="true">↗</span>':'Envoyer mon message <span aria-hidden="true">↗</span>';}
+   if(button){button.disabled=false;button.innerHTML=en?'Send my message <span aria-hidden="true">↗</span>':'Envoyer mon message <span aria-hidden="true">↗</span>';}
   }
  });
 })();
- 
+
 // Language switcher: keeps the visitor on the equivalent page.
 (() => {
   const nav = document.querySelector(".nav");
